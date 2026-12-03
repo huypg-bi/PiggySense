@@ -47,11 +47,6 @@ export default function LoginForm() {
       <Button variant="link" onClick={() => { setRegistering(!registering); submit.reset() }}>
         {registering ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký'}
       </Button>
-      {!registering && (
-        <p className="text-center text-xs text-muted-foreground">
-          Tài khoản demo: xem <code>DEMO_USER_EMAIL</code> và <code>DEMO_USER_PASSWORD</code> trong <code>server/.env</code>.
-        </p>
-      )}
     </Card>
   )
 }
