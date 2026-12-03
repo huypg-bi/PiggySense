@@ -1,214 +1,113 @@
-# PiggySense 🐷
+<h1 align="center">
+  <img src="client/src/assets/piggysense_navbar_logo.png" alt="PiggySense" width="360">
+</h1>
 
-Web app quản lý tài chính cá nhân và phân tích chi tiêu (giao diện tiếng Việt): theo dõi ví,
-giao dịch, ngân sách, hóa đơn định kỳ, tính số tiền **an toàn để chi hôm nay** và phản ánh qua
-tâm trạng của chú heo đất 3D.
-
-- Backend: FastAPI (monolith dạng module) + PostgreSQL, trong [server/](server/)
-- Frontend: React + Vite + Tailwind CSS, trong [client/](client/)
-- Quy tắc kiến trúc: [CLAUDE.md](CLAUDE.md) · Quy ước làm việc: [AGENTS.md](AGENTS.md)
+Ứng dụng web quản lý tài chính cá nhân bằng tiếng Việt: ghi thu chi, đặt ngân sách, theo dõi hóa
+đơn và cho biết **hôm nay bạn có thể chi bao nhiêu** qua tâm trạng của chú heo đất.
 
 ## Tính năng
 
-| Trang | Nội dung |
-|---|---|
-| Tổng quan | Lời chào theo tên gọi, Safe-to-Spend, heo đất pixel-art trong cảnh 3D với 3 tâm trạng (có nút xem thử), KPI, biểu đồ danh mục và dòng tiền, rò rỉ chi tiêu và hóa đơn chưa trả đặt cạnh nhau, AI coach (giọng chuyên nghiệp hoặc "cà khịa") |
-| Giao dịch | Xem (10 giao dịch mỗi trang), lọc, thêm, sửa, xóa thu / chi / chuyển ví |
-| Nhập sao kê | Đọc file CSV/XLSX, làm sạch nội dung, gợi ý danh mục, đánh dấu chuyển nội bộ và dòng trùng, xem trước rồi mới lưu |
-| Kế hoạch | Mục tiêu tiết kiệm ở trên; bên dưới là 4 tab Ví, Ngân sách tháng, Hóa đơn định kỳ, Danh mục (chọn màu từ 12 màu cơ bản). Địa chỉ nhớ tab đang mở, ví dụ `#/ke-hoach/hoa-don` |
-| Nhập nhanh AI | Gõ câu như "trưa ăn bún bò 55k ví momo" hoặc chụp hóa đơn, xem trước và lưu bằng 1 chạm |
+- **Chi an toàn hôm nay:** số tiền bạn có thể tiêu mà vẫn đủ trả hóa đơn và giữ được tiền tiết kiệm.
+- **Heo đất 3D:** vui, lo lắng hoặc khóc tùy tình hình chi tiêu.
+- **Quản lý ví:** tiền mặt, ngân hàng, ví điện tử, thẻ tín dụng; số dư tự cập nhật.
+- **Giao dịch:** ghi thu, chi, chuyển tiền giữa các ví; lọc, sửa, xóa.
+- **Nhập nhanh bằng AI:** gõ một câu hoặc chụp hóa đơn.
+- **Nhập sao kê:** đọc file CSV hoặc Excel của ngân hàng, ví điện tử.
+- **Ngân sách tháng:** đặt hạn mức cho từng danh mục chi.
+- **Hóa đơn định kỳ:** nhắc hạn trả hằng tháng.
+- **Phát hiện rò rỉ tài chính:** các khoản nhỏ lặp lại và phí đăng ký tốn bao nhiêu mỗi năm.
+- **Huấn luyện viên chi tiêu:** nhận xét 7 ngày gần nhất, giọng chuyên nghiệp hoặc "khịa thực tế".
+- **Biểu đồ:** chi theo danh mục và dòng tiền theo tháng, theo ngày.
 
-**Danh mục mẫu** chỉ có 7: Ăn uống, Đi lại, Hóa đơn & Tiện ích, Mua sắm, Chi phí khác (chi) và
-Lương, Thu nhập khác (thu); còn lại người dùng tự tạo. Một số tự động hóa nhận diện theo tên: nếu
-tạo danh mục đúng tên như `Cà phê & Trà sữa`, `Đi chợ & Siêu thị`, `Đăng ký dịch vụ`, `Giải trí`,
-`Sức khỏe` hay `Nhà ở` thì nhập sao kê sẽ tự gợi ý, và phân tích rò rỉ hiểu đó là loại chi nào.
+## Hướng dẫn sử dụng
 
-**Popup:** xác nhận (xóa, trả hóa đơn) và báo lỗi nhập form đều là popup giữa màn hình, không dùng
-hộp thoại của trình duyệt. Trong code gọi `confirmPopup` / `alertPopup` từ
-`client/src/shared/stores/popupStore.js`; không dùng `window.confirm` / `alert`.
+### Mở ứng dụng
 
-**Điện thoại:** dưới 1024px, menu nằm ở hàng riêng và chia đều nên luôn thấy đủ 4 mục.
+Máy cần có Docker Desktop (đang mở) và Node.js 22 trở lên.
 
-**Màu thông báo** (khai báo một chỗ tại `client/src/shared/constants/levels.js`): xanh lá là ổn,
-cam là cần chú ý, đỏ là khẩn cấp hoặc lỗi. Hóa đơn chưa trả chuyển sang đỏ khi quá hạn hoặc còn
-từ 3 ngày trở xuống.
-
-## Chạy ứng dụng
-
-Backend chạy trong Docker, frontend chạy riêng bằng Vite (hai phần sẽ được deploy tách nhau).
-Cần Docker Desktop, Node.js 22+, và đã điền `server/.env` (xem [Biến môi trường](#biến-môi-trường)).
-
-### 1. Backend (trong `server/`)
+Lần đầu tiên, tạo file `.env` từ `.env.example` trong cả `server/` và `client/` rồi điền giá trị.
 
 ```powershell
+# Cửa sổ 1: máy chủ
 cd server
 docker compose up -d --build --wait
-```
 
-| Địa chỉ | Nội dung | Container |
-|---|---|---|
-| <http://127.0.0.1:8000/docs> | API, Swagger UI (bấm **Authorize**, `username` là email) | `piggysense-api` |
-| `127.0.0.1:5433` | PostgreSQL | `piggysense-postgres` |
-
-- Khi khởi động, API tự chạy migration và seed (danh mục tiếng Việt, tài khoản demo).
-- Sửa code backend thì chạy lại lệnh trên để build lại image.
-- Dừng: `docker compose down` (dữ liệu giữ trong volume `piggysense-pgdata`; thêm `-v` sẽ **xóa
-  dữ liệu**).
-- Các lệnh `docker compose` đều chạy trong `server/`.
-- Làm mới dữ liệu demo theo ngày hiện tại (xóa và tạo lại dữ liệu của tài khoản demo):
-  `docker compose exec api python -m scripts.seed --reset`.
-
-### 2. Frontend
-
-```powershell
+# Cửa sổ 2: giao diện
 cd client
-copy .env.example .env                 # chỉ lần đầu, đặt VITE_API_URL=http://127.0.0.1:8000
-npm install                            # lần đầu hoặc khi đổi package.json
-npm run dev                            # http://localhost:5173
+npm install        # chỉ cần lần đầu
+npm run dev
 ```
 
-Đăng nhập bằng `DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD` trong `server/.env`, hoặc đăng ký mới.
+Mở <http://localhost:5173>. Khi không dùng nữa, chạy `docker compose down` trong `server/`.
 
-### Phát triển backend (tự nạp lại khi sửa code)
+### Đăng nhập
 
-Cần thêm Python 3.11+. Chỉ chạy database trong Docker; container API phải dừng vì cùng dùng cổng
-8000.
+Bấm **Chưa có tài khoản? Đăng ký** để tạo tài khoản (mật khẩu tối thiểu 8 ký tự). Tài khoản dùng
+thử có sẵn dữ liệu mẫu: email và mật khẩu là `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` trong
+`server/.env`.
 
-```powershell
-cd server
-docker compose stop api
-docker compose up -d postgres
+### Bắt đầu với tài khoản mới
 
-copy .env.example .env                 # chỉ lần đầu, rồi điền giá trị
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python -m alembic upgrade head
-.\.venv\Scripts\python -m scripts.seed
-.\.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
-```
+1. Vào **Kế hoạch → Ví**, thêm các ví bạn đang dùng kèm số dư hiện có.
+2. Đặt **mục tiêu tiết kiệm mỗi tháng** ở đầu trang Kế hoạch.
+3. Thêm các khoản phải trả hằng tháng ở tab **Hóa đơn**.
+4. Đặt hạn mức ở tab **Ngân sách**.
+5. Ghi giao dịch hằng ngày bằng nút **Thêm giao dịch**.
 
-## Cấu trúc frontend (`client/src/`)
+### Tổng quan
 
-| Thư mục | Chứa gì |
+- **Hôm nay bạn có thể chi an toàn** = (tiền mặt + ngân hàng + ví điện tử − hóa đơn chưa trả trong
+  tháng − mục tiêu tiết kiệm) ÷ số ngày còn lại của tháng.
+- **Heo khóc** khi có ngân sách bị vượt hoặc không còn tiền để chi an toàn. **Heo lo lắng** khi có
+  ngân sách đã dùng từ 80% hoặc số tiền chi an toàn xuống thấp. Còn lại heo **vui**. Các nút **Xem
+  thử** chỉ để xem hình, không đổi dữ liệu.
+- **Hóa đơn chưa trả:** bấm **Đã trả** để ghi nhận.
+- **Rò rỉ tài chính:** phân tích 90 ngày gần nhất.
+- **Huấn luyện viên chi tiêu tuần:** chọn giọng nhận xét rồi bấm **Phân tích 7 ngày qua**.
+
+Màu thông báo: **xanh lá** là ổn, **cam** là cần chú ý, **đỏ** là khẩn cấp hoặc lỗi.
+
+### Giao dịch
+
+- Bấm **Thêm giao dịch**, chọn Chi, Thu hoặc Chuyển ví, điền thông tin rồi **Lưu giao dịch**.
+- Trang **Giao dịch** hiện 10 dòng mỗi trang, lọc được theo ngày, loại, ví và danh mục.
+- Dùng biểu tượng bút chì để sửa, thùng rác để xóa. Số dư ví được tính lại ngay.
+
+### Nhập nhanh AI
+
+1. Bấm **Nhập nhanh AI**.
+2. Gõ một câu như `trưa ăn bún bò 55k ví momo`, hoặc chọn **Ảnh hóa đơn**.
+3. Bấm **Phân tích**, kiểm tra lại kết quả rồi **Xác nhận và lưu**.
+
+Tính năng này cần `GEMINI_API_KEY` trong `server/.env`. Câu bạn gõ, ảnh hóa đơn cùng tên ví và danh
+mục được gửi tới Google Gemini để đọc. Huấn luyện viên chi tiêu cũng gửi số liệu tổng hợp tới
+Gemini; nếu không gọi được, ứng dụng hiện bản tóm tắt tự động.
+
+### Nhập sao kê
+
+1. Vào **Nhập sao kê**, chọn ví của sao kê và file `.csv` hoặc `.xlsx` (tối đa 5 MB, 1000 dòng).
+   File cần có cột Ngày, Nội dung và Số tiền (hoặc Ghi nợ, Ghi có).
+2. Bấm **Xem trước**. Ở bước này chưa có gì được lưu.
+3. Kiểm tra từng dòng: chọn danh mục cho dòng có nhãn **Cần chọn danh mục**; dòng nghi trùng được
+   bỏ chọn sẵn.
+4. Bấm **Lưu … giao dịch**.
+
+Muốn thử, dùng file [samples/sao-ke-mau.csv](samples/sao-ke-mau.csv) và chọn ví Vietcombank (tài
+khoản dùng thử).
+
+### Kế hoạch
+
+| Tab | Việc làm được |
 |---|---|
-| `app/` | Khởi động (`main.jsx`), `App.jsx`, `layout/`, `routes.js`, `pages/` (chỉ ghép các feature), `styles/` |
-| `features/<tên>/` | Mỗi nghiệp vụ một thư mục: `components/`, `api.js`, và `store.js` / `constants.js` nếu cần |
-| `shared/` | Dùng chung giữa các feature: `api/`, `components/` (kèm `ui/` của shadcn), `hooks/`, `stores/`, `constants/` |
-| `utils/` | Hàm thuần: định dạng tiền, ngày, `cn` |
-| `assets/` | Ảnh được import trong code |
+| Ví | Thêm ví; bấm vào tên để đổi tên; xóa ví chưa có giao dịch hay hóa đơn |
+| Ngân sách | Đặt, đổi hoặc xóa hạn mức của tháng này |
+| Hóa đơn | Thêm hóa đơn, bấm **Trả** khi đã thanh toán, **Tắt** khi tạm ngưng. Hóa đơn quá hạn hoặc còn từ 3 ngày trở xuống hiện màu đỏ |
+| Danh mục | Thêm danh mục riêng và chọn màu; xóa danh mục chưa được dùng |
 
-Các feature: `auth`, `dashboard`, `mascot`, `insights`, `transactions`, `statement-import`,
-`wallets`, `categories`, `budgets`, `recurring-bills`.
+### Danh mục
 
-Phụ thuộc đi một chiều `app → features → shared → utils`. Feature không import feature khác (ghép
-chúng ở `app/`); trong cùng một feature dùng đường dẫn tương đối. `npm run lint` báo lỗi nếu vi
-phạm.
+Có sẵn 7 danh mục: Ăn uống, Đi lại, Hóa đơn & Tiện ích, Mua sắm, Chi phí khác (chi) và Lương, Thu
+nhập khác (thu). Bạn tự tạo thêm theo nhu cầu.
 
-## Deploy tách backend và frontend
-
-- Backend: build image từ [server/Dockerfile](server/Dockerfile), cấp biến môi trường như bảng dưới
-  và một PostgreSQL. `CORS_ORIGINS` phải chứa đúng domain của frontend. Trên môi trường thật nên bỏ
-  trống `DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD` để không tạo tài khoản demo.
-- Frontend: đặt `VITE_API_URL` là URL backend rồi `npm run build`, đưa thư mục `client/dist` lên
-  hosting tĩnh. Đổi URL thì phải build lại.
-
-## Biến môi trường
-
-`server/.env` (sao chép từ `server/.env.example`)
-
-| Biến | Ý nghĩa | Gợi ý khi chạy local |
-|---|---|---|
-| `GEMINI_API_KEY` | Key Gemini cho nhập nhanh AI và AI coach | lấy ở Google AI Studio |
-| `GEMINI_MODELS` | Tùy chọn: danh sách model dự phòng, cách nhau bằng dấu phẩy | bỏ trống để dùng mặc định |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Dùng chung cho Docker Compose và backend | tự đặt |
-| `POSTGRES_HOST` | Địa chỉ database khi chạy backend ngoài Docker | `127.0.0.1` (đừng dùng `localhost` trên Windows, dễ bị treo vì IPv6) |
-| `POSTGRES_PORT` | Cổng database mở ra máy | `5433` (tránh đụng PostgreSQL khác) |
-| `JWT_SECRET` | Khóa ký token, tối thiểu 32 ký tự | `python -c "import secrets; print(secrets.token_hex(32))"` |
-| `JWT_EXPIRE_MINUTES` | Thời hạn đăng nhập | `1440` |
-| `CORS_ORIGINS` | Origin của frontend, cách nhau bằng dấu phẩy | `http://localhost:5173,http://127.0.0.1:5173` |
-| `APP_TIMEZONE` | Múi giờ để xác định "hôm nay" | `Asia/Ho_Chi_Minh` |
-| `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | Tài khoản do seed tạo (mật khẩu tối thiểu 8 ký tự) | tự đặt |
-
-`client/.env`
-
-| Biến | Ý nghĩa | Gợi ý |
-|---|---|---|
-| `VITE_API_URL` | URL backend, không kèm `/api/v1` | `http://127.0.0.1:8000` |
-
-## AI và quyền riêng tư
-
-- Nhập nhanh gửi câu bạn gõ hoặc ảnh hóa đơn, kèm tên ví và danh mục, đến Google Gemini.
-- AI coach gửi số liệu đã tổng hợp theo tuần để viết lời khuyên. Nếu Gemini lỗi, app hiện nhận xét
-  dựng sẵn từ số liệu.
-- Nhập sao kê và phát hiện rò rỉ chạy hoàn toàn trên máy chủ của bạn, không gọi AI.
-- AI không tự lưu và không tự tính tiền: mọi kết quả phải được xem trước và xác nhận.
-
-## API (tiền tố `/api/v1`)
-
-| Endpoint | Chức năng |
-|---|---|
-| `POST /auth/register`, `POST /auth/login`, `GET/PATCH /auth/me` | Tài khoản, mục tiêu tiết kiệm |
-| `GET /dashboard/summary` | KPI, `safe_to_spend_today`, ngân sách, `mascot_mood` và lý do |
-| `GET/POST /wallets`, `PATCH/DELETE /wallets/{id}` | Ví |
-| `GET/POST /categories`, `PATCH/DELETE /categories/{id}` | Danh mục |
-| `GET/POST /transactions`, `GET/PATCH/DELETE /transactions/{id}` | Thu, chi, chuyển ví |
-| `POST /transactions/batch` | Lưu nhiều giao dịch trong một transaction (tách hóa đơn) |
-| `POST /transactions/import-csv` | Xem trước sao kê CSV/XLSX (`file`, `wallet_id`), chưa ghi dữ liệu |
-| `POST /transactions/import-csv/commit` | Lưu các dòng đã xác nhận, chống nhập trùng |
-| `GET/POST /budgets`, `PATCH/DELETE /budgets/{id}` | Ngân sách tháng |
-| `GET/POST /recurring-bills`, `PATCH/DELETE /recurring-bills/{id}`, `POST /recurring-bills/{id}/pay` | Hóa đơn định kỳ |
-| `GET /analytics/category-breakdown`, `GET /analytics/cashflow` | Dữ liệu biểu đồ |
-| `GET /analytics/leaks` | Khoản nhỏ lặp lại, thuê bao, `projected_yearly_cost` |
-| `POST /ai/quick-log` | Trích xuất giao dịch từ câu tiếng Việt (`text`) hoặc ảnh (`image`) |
-| `GET /ai/weekly-coach?tone=professional\|roast` | Nhận xét chi tiêu 7 ngày |
-
-`GET /health` (không tiền tố) kiểm tra server và database.
-
-File sao kê để thử: [samples/sao-ke-mau.csv](samples/sao-ke-mau.csv) (dữ liệu hư cấu, chọn ví
-Vietcombank khi nhập).
-
-## Kiểm thử
-
-```powershell
-cd server
-docker compose up -d postgres
-.\.venv\Scripts\python -m pytest
-cd ..\client
-npm run lint
-npm run build
-```
-
-Test backend tự tạo database `<POSTGRES_DB>_test`, chỉ xóa dữ liệu trong đó và không gọi Gemini
-thật.
-
-## Cách tính Safe-to-Spend
-
-`(tiền mặt + ngân hàng + ví điện tử - hóa đơn chưa trả tháng này - mục tiêu tiết kiệm) / số ngày
-còn lại`. Chi tiết `daily_baseline` và luật tâm trạng heo: xem mục 5 trong [CLAUDE.md](CLAUDE.md).
-
-## Mascot heo đất
-
-- Ba sprite nền trong suốt `piggy-happy.png`, `piggy-worried.png`, `piggy-crying.png` trong
-  `client/src/assets/`, cắt từ ảnh gốc `piggy-ref.png` (xóa nền trắng bằng loang từ mép ảnh,
-  dọn viền JPEG và khoảng trống giữa mạng nhện).
-- [PiggyMascot3D.jsx](client/src/features/mascot/components/PiggyMascot3D.jsx) đặt sprite trên mặt
-  phẳng nổi, nghiêng theo con trỏ; hiệu ứng 3D (xu, tia sáng, mồ hôi, nước mắt) nằm trong
-  `particles.jsx`. Người bật "giảm chuyển động" sẽ thấy cảnh đứng yên.
-- Đổi ảnh sprite thì phải đo lại tâm thân heo (`ANCHORS`) trong
-  [sprites.js](client/src/features/mascot/sprites.js).
-
-## Logo
-
-Ảnh gốc nằm trong `client/src/assets/`: `piggysense_navbar_logo.png` (thanh điều hướng, trang đăng
-nhập) và `piggy_bank_app_icon.png` (nguồn để tạo `client/public/favicon.png` và
-`apple-touch-icon.png`). Đổi icon thì cần tạo lại hai file trong `public/`.
-
-## Xử lý sự cố
-
-| Hiện tượng | Cách xử lý |
-|---|---|
-| "Chưa kết nối được máy chủ" | Mở Docker Desktop, chạy `docker compose up -d --wait` trong `server/`, kiểm tra <http://127.0.0.1:8000/health> |
-| Docker Desktop chỉ có `postgres` | Chạy lệnh trong `server/` kèm `--build` |
-| Trang `localhost:5173` không mở được | Chạy `npm run dev` trong `client/` (frontend không nằm trong Docker) |
-| Cổng 8000 đã bị chiếm khi chạy uvicorn | `docker compose stop api` (trong `server/`) |
-| Tính năng AI báo lỗi | Kiểm tra `GEMINI_API_KEY`, rồi `docker compose up -d` trong `server/` để nạp lại |
+Mẹo: đặt đúng tên `Cà phê & Trà sữa`, `Đi chợ & Siêu thị`, `Đăng ký dịch vụ`, `Giải trí`, `Sức khỏe`
+hoặc `Nhà ở` thì khi nhập sao kê ứng dụng sẽ tự gợi ý danh mục đó.
