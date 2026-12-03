@@ -32,9 +32,6 @@ class Settings(BaseSettings):
     # Tried in order; the next one is used when a model is overloaded or retired.
     gemini_models: str = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash"
 
-    demo_user_email: str | None = None
-    demo_user_password: SecretStr | None = None
-
     @property
     def database_url(self) -> URL:
         return URL.create(

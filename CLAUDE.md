@@ -22,7 +22,7 @@ server/
                   ai_coach, ...
   app/api/v1/     REST endpoints (mỏng, chỉ gọi service)
   alembic/        migrations
-  scripts/seed.py danh mục mặc định + dữ liệu demo
+  scripts/seed.py danh mục mặc định
   tests/          pytest trên PostgreSQL thật
 client/
   src/app/          main.jsx, App.jsx, layout/, routes.js, pages/, styles/
@@ -120,7 +120,7 @@ PostgreSQL (`127.0.0.1:5433`). Phát triển: chỉ `docker compose up -d postgr
 ```powershell
 .\.venv\Scripts\python -m alembic upgrade head
 .\.venv\Scripts\python -m alembic revision --autogenerate -m "mo ta"
-.\.venv\Scripts\python -m scripts.seed --reset
+.\.venv\Scripts\python -m scripts.seed
 .\.venv\Scripts\python -m pytest
 .\.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
 ```

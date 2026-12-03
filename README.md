@@ -19,6 +19,20 @@
 - **Huấn luyện viên chi tiêu:** nhận xét 7 ngày gần nhất, giọng chuyên nghiệp hoặc "khịa thực tế".
 - **Biểu đồ:** chi theo danh mục và dòng tiền theo tháng, theo ngày.
 
+## Công nghệ sử dụng
+
+| Phần | Công nghệ |
+|---|---|
+| Giao diện (FE) | React 19, Vite 8, Tailwind CSS 4, shadcn/ui (Radix UI), Lucide, Zustand, TanStack Query, Axios, Recharts |
+| Heo đất 3D | Three.js, React Three Fiber, Drei |
+| Máy chủ (BE) | Python, FastAPI, Uvicorn, SQLAlchemy 2, Alembic, Pydantic 2 |
+| Cơ sở dữ liệu | PostgreSQL |
+| Đăng nhập | JWT (PyJWT), bcrypt |
+| Đọc sao kê | pandas, openpyxl |
+| AI | Google Gemini (google-genai) |
+| Công cụ | Docker, pytest, ESLint |
+| Triển khai | Vercel (FE), Render (BE), Neon (PostgreSQL) |
+
 ## Hướng dẫn sử dụng
 
 ### Mở ứng dụng
@@ -42,9 +56,7 @@ Mở <http://localhost:5173>. Khi không dùng nữa, chạy `docker compose dow
 
 ### Đăng nhập
 
-Bấm **Chưa có tài khoản? Đăng ký** để tạo tài khoản (mật khẩu tối thiểu 8 ký tự). Tài khoản dùng
-thử có sẵn dữ liệu mẫu: email và mật khẩu là `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` trong
-`server/.env`.
+Bấm **Chưa có tài khoản? Đăng ký** để tạo tài khoản (mật khẩu tối thiểu 8 ký tự).
 
 ### Bắt đầu với tài khoản mới
 
@@ -92,8 +104,8 @@ Gemini; nếu không gọi được, ứng dụng hiện bản tóm tắt tự �
    bỏ chọn sẵn.
 4. Bấm **Lưu … giao dịch**.
 
-Muốn thử, dùng file [samples/sao-ke-mau.csv](samples/sao-ke-mau.csv) và chọn ví Vietcombank (tài
-khoản dùng thử).
+Muốn thử, dùng file [samples/sao-ke-mau.csv](samples/sao-ke-mau.csv) (dữ liệu hư cấu). Trước đó
+tạo vài ví, ví dụ Vietcombank, MoMo và Tiền mặt, rồi chọn ví Vietcombank khi nhập.
 
 ### Kế hoạch
 

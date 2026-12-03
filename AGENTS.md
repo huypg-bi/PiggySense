@@ -11,9 +11,11 @@ Dự án: **PiggySense**. Quy tắc kiến trúc và nghiệp vụ nằm trong [
 
 ## Tài liệu
 
-- `README.md` **chỉ ghi tính năng và hướng dẫn sử dụng**, đầu file là logo của web. Không đưa cấu
-  trúc code, bảng biến môi trường, danh sách API, kiểm thử hay ghi chú kỹ thuật vào README.
-- Tính năng hoặc cách dùng thay đổi thì cập nhật README.
+- `README.md` **chỉ gồm tính năng, công nghệ sử dụng (cả FE và BE) và hướng dẫn sử dụng**, đầu file
+  là logo của web. Không đưa cấu trúc code, bảng biến môi trường, danh sách API, kiểm thử hay ghi
+  chú kỹ thuật khác vào README.
+- Tính năng, công nghệ hoặc cách dùng thay đổi thì cập nhật README.
+- Dự án không có tài khoản demo hay dữ liệu mẫu; không tự thêm lại. Người dùng tự đăng ký.
 
 ## Docker
 
