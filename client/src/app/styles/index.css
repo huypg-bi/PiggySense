@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Palette sampled from src/assets/piggy-ref.png */
+:root {
+  --radius: 0.75rem;
+  --background: #fff8f9;
+  --foreground: #3d1833;
+  --card: #ffffff;
+  --card-foreground: #3d1833;
+  --popover: #ffffff;
+  --popover-foreground: #3d1833;
+  --primary: #d9567a;
+  --primary-foreground: #ffffff;
+  --secondary: #fde8ed;
+  --secondary-foreground: #6b2450;
+  --muted: #f8eef1;
+  --muted-foreground: #8a6a7c;
+  --accent: #fde8ed;
+  --accent-foreground: #6b2450;
+  --destructive: #c62f4b;
+  --border: #f1dbe2;
+  --input: #f1dbe2;
+  --ring: #ee8da3;
+
+  --piggy-pink: #ee8da3;
+  --piggy-pink-dark: #c75b7e;
+  --piggy-outline: #4a1d3f;
+  --piggy-gold: #fcc632;
+  --piggy-tear: #4aa8ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-piggy-pink: var(--piggy-pink);
+  --color-piggy-pink-dark: var(--piggy-pink-dark);
+  --color-piggy-outline: var(--piggy-outline);
+  --color-piggy-gold: var(--piggy-gold);
+  --color-piggy-tear: var(--piggy-tear);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  }
+}
