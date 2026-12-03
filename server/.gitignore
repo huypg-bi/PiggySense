@@ -3,3 +3,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Every env file holds secrets; only the key-only template is committed.
+.env.*
+!.env.example

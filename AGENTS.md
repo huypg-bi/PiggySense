@@ -6,12 +6,14 @@ Dự án: **PiggySense**. Quy tắc kiến trúc và nghiệp vụ nằm trong [
 
 - Mọi URL bảo mật, key, mật khẩu đều để trong file `.env`; không viết cứng vào mã nguồn.
 - Mỗi `.env` có một `.env.example` đi kèm, **chỉ khai báo key, không điền value**.
-  Thêm biến mới thì cập nhật `.env.example` và bảng biến môi trường trong README.
+  Thêm biến mới thì cập nhật `.env.example` và chú thích ý nghĩa biến ngay trong file đó.
 - Không commit `.env`; không in giá trị bí mật ra log hay khung chat.
 
 ## Tài liệu
 
-- Có thay đổi thì cập nhật `README.md` (bản tóm tắt dự án).
+- `README.md` **chỉ ghi tính năng và hướng dẫn sử dụng**, đầu file là logo của web. Không đưa cấu
+  trúc code, bảng biến môi trường, danh sách API, kiểm thử hay ghi chú kỹ thuật vào README.
+- Tính năng hoặc cách dùng thay đổi thì cập nhật README.
 
 ## Docker
 
