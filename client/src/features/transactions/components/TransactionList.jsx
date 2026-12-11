@@ -39,7 +39,8 @@ export default function TransactionList({ items, editable = false }) {
   return (
     <>
       <ErrorNote error={remove.error} />
-      <ul className="divide-y">
+      {/* From lg up ten rows share the height the panel has left, so a full page always fits. */}
+      <ul className="divide-y lg:grid lg:min-h-0 lg:flex-1 lg:grid-rows-10">
         {items.map((tx) => {
           const style = STYLE[tx.type]
           const subtitle =
@@ -48,13 +49,13 @@ export default function TransactionList({ items, editable = false }) {
               : `${category(tx.category_id)} · ${wallet(tx.wallet_id)}`
           const title = tx.note || (tx.type === 'transfer' ? 'Chuyển ví' : category(tx.category_id))
           return (
-            <li key={tx.id} className="flex items-center gap-3 py-2.5">
-              <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-full', style.badge)}>
+            <li key={tx.id} className="flex items-center gap-3 py-2.5 lg:min-h-0 lg:py-0">
+              <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-full lg:size-8', style.badge)}>
                 <style.icon className="size-4" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium">{title}</span>
-                <span className="block truncate text-xs text-muted-foreground">
+                <span className="block truncate text-sm font-medium lg:leading-tight">{title}</span>
+                <span className="block truncate text-xs text-muted-foreground lg:leading-tight">
                   {formatDate(tx.transaction_date)} · {subtitle}
                 </span>
               </span>

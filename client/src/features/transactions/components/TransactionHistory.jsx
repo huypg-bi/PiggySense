@@ -9,6 +9,7 @@ import { Panel } from '@/shared/components/Panel'
 import { Button } from '@/shared/components/ui/button'
 import { Input } from '@/shared/components/ui/input'
 import { TRANSACTION_TYPES } from '@/shared/constants/labels'
+import { cn } from '@/utils/cn'
 
 import { useTransactions } from '../api'
 import { useUiStore } from '../store'
@@ -17,7 +18,7 @@ import TransactionList from './TransactionList'
 const PAGE = 10
 const EMPTY = { date_from: '', date_to: '', wallet_id: '', category_id: '', type: '' }
 
-export default function TransactionHistory() {
+export default function TransactionHistory({ className }) {
   const [filters, setFilters] = useState(EMPTY)
   const [offset, setOffset] = useState(0)
   const wallets = useWallets()
@@ -49,8 +50,14 @@ export default function TransactionHistory() {
   )
 
   return (
-    <Panel title="Giao dịch" icon={History} action={<Button size="sm" onClick={() => openNew()}><Plus /> Thêm</Button>}>
-      <div className="mb-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <Panel
+      title="Giao dịch"
+      icon={History}
+      action={<Button size="sm" onClick={() => openNew()}><Plus /> Thêm</Button>}
+      className={cn('lg:gap-3 lg:py-4', className)}
+      contentClassName="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
+    >
+      <div className="mb-4 grid gap-3 sm:grid-cols-3 lg:mb-2 lg:grid-cols-5">
         {date('date_from', 'Từ ngày')}
         {date('date_to', 'Đến ngày')}
         {select('type', 'Loại', Object.entries(TRANSACTION_TYPES))}
@@ -61,7 +68,7 @@ export default function TransactionHistory() {
         {(page) => (
           <>
             <TransactionList items={page.items} editable />
-            <div className="mt-3 flex items-center justify-between text-sm text-muted-foreground">
+            <div className="mt-3 flex items-center justify-between text-sm text-muted-foreground lg:mt-auto lg:pt-2">
               <span>
                 {page.total ? `${page.offset + 1}–${page.offset + page.items.length} / ${page.total}` : '0 giao dịch'}
               </span>

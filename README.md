@@ -35,25 +35,6 @@
 
 ## Hướng dẫn sử dụng
 
-### Mở ứng dụng
-
-Máy cần có Docker Desktop (đang mở) và Node.js 22 trở lên.
-
-Lần đầu tiên, tạo file `.env` từ `.env.example` trong cả `server/` và `client/` rồi điền giá trị.
-
-```powershell
-# Cửa sổ 1: máy chủ
-cd server
-docker compose up -d --build --wait
-
-# Cửa sổ 2: giao diện
-cd client
-npm install        # chỉ cần lần đầu
-npm run dev
-```
-
-Mở <http://localhost:5173>. Khi không dùng nữa, chạy `docker compose down` trong `server/`.
-
 ### Đăng nhập
 
 Bấm **Chưa có tài khoản? Đăng ký** để tạo tài khoản (mật khẩu tối thiểu 8 ký tự).
@@ -104,8 +85,7 @@ Gemini; nếu không gọi được, ứng dụng hiện bản tóm tắt tự �
    bỏ chọn sẵn.
 4. Bấm **Lưu … giao dịch**.
 
-Muốn thử, dùng file [samples/sao-ke-mau.csv](samples/sao-ke-mau.csv) (dữ liệu hư cấu). Trước đó
-tạo vài ví, ví dụ Vietcombank, MoMo và Tiền mặt, rồi chọn ví Vietcombank khi nhập.
+Trước đó tạo vài ví, ví dụ Vietcombank, MoMo và Tiền mặt, rồi chọn ví Vietcombank khi nhập.
 
 ### Kế hoạch
 
